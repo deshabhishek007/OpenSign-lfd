@@ -263,8 +263,7 @@ html[data-theme='opensigndark'] ::-webkit-scrollbar-thumb {
  * index.css) that many app-shell rules use directly instead of the DaisyUI
  * theme, so buttons and active nav items came out #2f6fde. Remapped here,
  * not in index.css, so upstream merges stay clean. */
-:root,
-[data-theme="opensigncss"] {
+:root:not([data-theme="opensigndark"]) {
   --os-stage: #1e293b;
   --os-stage-deep: #0f172a;
   --os-stage-soft: #334155;
@@ -282,7 +281,20 @@ html[data-theme='opensigndark'] ::-webkit-scrollbar-thumb {
   --os-font-display: "Inter", "Helvetica Neue", sans-serif;
   --os-font-body: "Inter", "Helvetica Neue", sans-serif;
 }
+/* Dark: must list the surface tokens too. Upstream sets them under the same
+ * selector, and the light block above must not match here, or dark mode gets
+ * light cards with light text. Values follow the DaisyUI opensigndark theme. */
 [data-theme="opensigndark"] {
+  --os-stage: #0b0f19;
+  --os-stage-deep: #06080f;
+  --os-stage-soft: #1a2030;
+  --os-paper: #0f1420;
+  --os-paper-soft: #131826;
+  --os-paper-deep: #1a2030;
+  --os-ink: #e2e8f0;
+  --os-ink-muted: #94a3b8;
+  --os-ink-faint: #64748b;
+  --os-line-dark: rgba(226, 232, 240, 0.16);
   --os-blue: #c23b3b;
   --os-blue-deep: #9e2f2f;
   --os-red: #d4af37;
