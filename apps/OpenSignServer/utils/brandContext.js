@@ -117,7 +117,9 @@ export function resolveDeploymentBrand(env = process.env) {
         parseHttpUrl(configured('APP_PDF_FONT_URL', profile?.assets?.pdfFontUrl)) ||
         (isOpenSign ? OPEN_SIGN_PDF_FONT : ''),
       useBundledCertificateLogo:
-        isOpenSign && productName === OPEN_SIGN_NAME && !env.APP_CERTIFICATE_LOGO_URL,
+        ((isOpenSign && productName === OPEN_SIGN_NAME) ||
+          env.APP_CERTIFICATE_BUNDLED_LOGO === 'true') &&
+        !env.APP_CERTIFICATE_LOGO_URL,
     }),
     colors: Object.freeze({
       emailAccent: parseColor(
