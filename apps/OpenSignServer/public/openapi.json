@@ -10,7 +10,7 @@
   },
   "servers": [
     {
-      "url": "https://esign.peenak.com/api/v1"
+      "url": "https://sign.legaldataforensic.com/api/v1"
     }
   ],
   "tags": [

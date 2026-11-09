@@ -15,7 +15,7 @@ const getCompletionEmail = (
               props: {
                 width: null,
                 height: 50,
-                url: "https://esign.peenak.com/logo192.png",
+                url: "https://sign.legaldataforensic.com/logo192.png",
                 alt: "logo",
                 linkHref: null,
                 contentAlignment: "middle"
