@@ -80,8 +80,15 @@ function Signup() {
           timezone: usertimezone
         }
       });
-      if (res?.sessionToken) {
-        localStorage.setItem("accesstoken", res.sessionToken);
+      let sessionToken = res?.sessionToken;
+      if (!sessionToken && res?.message === "User sign up") {
+        // parse-server 8.6.108 no longer hands out a session for a
+        // cloud-code signUp(), so log in with what the user just typed.
+        const user = await Parse.User.logIn(form.email, form.password);
+        sessionToken = user.getSessionToken();
+      }
+      if (sessionToken) {
+        localStorage.setItem("accesstoken", sessionToken);
         // Login.jsx's own mount effect picks up accesstoken and does the
         // full post-login resolution (extUser, tenant, role-based redirect)
         // — reusing that instead of duplicating it here.
