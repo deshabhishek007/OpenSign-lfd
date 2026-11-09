@@ -113,6 +113,7 @@ const GetDashboard = (props) => {
     <div>
       <PageInfo i18nKey="page-info.dashboard" />
       <OnboardingChecklist />
+      <h1 className="sr-only">{t("sidebar.Dashboard")}</h1>
       <div className="mb-3">
         <div
           data-tut={"tourbutton"}

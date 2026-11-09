@@ -200,73 +200,108 @@ function PdfTools(props) {
     <>
       <span
         data-tut="pdftools"
-        className="hidden h-max md:flex flex-col gap-1 text-center md:w-[5%] mt-[42px]"
+        className="os-pdf-tools hidden h-max md:flex flex-col gap-0 text-center md:w-[5%] mt-[42px]"
       >
         {!props.isDisableEditTools && (
           <>
-            <span
+            <input
+              type="file"
+              className="hidden"
+              accept="application/pdf"
+              ref={mergePdfInputRef}
+              onChange={handleFileUpload}
+            />
+            <button
+              type="button"
+              aria-label={t("add-pages")}
               className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
               onClick={() => mergePdfInputRef.current.click()}
               title={t("add-pages")}
             >
-              <input
-                type="file"
-                className="hidden"
-                accept="application/pdf"
-                ref={mergePdfInputRef}
-                onChange={handleFileUpload}
-              />
-              <i className="fa-solid fa-plus text-base-content/70 2xl:text-[25px]"></i>
-            </span>
-            <span
+              <i
+                className="fa-solid fa-plus text-base-content/70 2xl:text-[25px]"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              type="button"
+              aria-label={t("delete-page")}
               className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
               onClick={handleDeletePage}
               title={t("delete-page")}
             >
-              <i className="fa-solid fa-trash text-base-content/70 2xl:text-[25px]"></i>
-            </span>
-            <span
+              <i
+                className="fa-solid fa-trash text-base-content/70 2xl:text-[25px]"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              type="button"
+              aria-label={t("reorder-pages")}
               className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
               onClick={handleReorderPages}
               title={t("reorder-pages")}
             >
-              <i className="fa-solid fa-list-ol text-base-content/70 2xl:text-[25px]"></i>
-            </span>
+              <i
+                className="fa-solid fa-list-ol text-base-content/70 2xl:text-[25px]"
+                aria-hidden="true"
+              ></i>
+            </button>
           </>
         )}
-        <span
+        <button
+          type="button"
+          aria-label={t("zoom-in")}
           className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
           onClick={handleZoomIn}
           title={t("zoom-in")}
         >
-          <i className="fa-solid fa-magnifying-glass-plus text-base-content/70 2xl:text-[25px]"></i>
-        </span>
+          <i
+            className="fa-solid fa-magnifying-glass-plus text-base-content/70 2xl:text-[25px]"
+            aria-hidden="true"
+          ></i>
+        </button>
 
         {!props.isDisableEditTools && (
           <>
-            <span
+            <button
+              type="button"
+              aria-label={t("rotate-right")}
               className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
               onClick={handleRotate}
               title={t("rotate-right")}
             >
-              <i className="fa-solid fa-rotate-right text-base-content/70 2xl:text-[25px]"></i>
-            </span>
-            <span
+              <i
+                className="fa-solid fa-rotate-right text-base-content/70 2xl:text-[25px]"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              type="button"
+              aria-label={t("rotate-left")}
               className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
               title={t("rotate-left")}
               onClick={handleAntiRotate}
             >
-              <i className="fa-solid fa-rotate-left text-base-content/70 2xl:text-[25px]"></i>
-            </span>
+              <i
+                className="fa-solid fa-rotate-left text-base-content/70 2xl:text-[25px]"
+                aria-hidden="true"
+              ></i>
+            </button>
           </>
         )}
-        <span
+        <button
+          type="button"
+          aria-label={t("zoom-out")}
           className="bg-base-200 hover:bg-primary/10 rounded-md px-[4px] 2xl:py-[10px] cursor-pointer transition-colors"
           onClick={handleZoomOut}
           title={t("zoom-out")}
         >
-          <i className="fa-solid fa-magnifying-glass-minus text-base-content/70 2xl:text-[30px]"></i>
-        </span>
+          <i
+            className="fa-solid fa-magnifying-glass-minus text-base-content/70 2xl:text-[30px]"
+            aria-hidden="true"
+          ></i>
+        </button>
       </span>
 
       <ModalUi

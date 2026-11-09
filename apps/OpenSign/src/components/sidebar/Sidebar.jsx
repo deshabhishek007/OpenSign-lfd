@@ -4,6 +4,7 @@ import Menu from "./Menu";
 import Submenu from "./SubMenu";
 import sidebarList, { subSetting } from "../../json/menuJson";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { useWindowSize } from "../../hook/useWindowSize";
 import {
   setSelectedMenu,
@@ -11,6 +12,7 @@ import {
 } from "../../redux/reducers/sidebarReducer";
 
 const Sidebar = () => {
+  const { t } = useTranslation();
   const { width } = useWindowSize();
   const dispatch = useDispatch();
   const isOpen = useSelector((state) => state.sidebar.isOpen);
@@ -75,7 +77,7 @@ const Sidebar = () => {
 
   const toggleSubmenu = (title) => {
     dispatch(setSelectedMenu(false));
-    setSubmenuOpen({ [title]: !submenuOpen[title] });
+    setSubmenuOpen((previous) => ({ [title]: !previous[title] }));
   };
 
   const handleMenuItem = () => {
@@ -85,18 +87,15 @@ const Sidebar = () => {
   };
   return (
     <aside
-      className={`absolute max-lg:min-h-screen lg:relative bg-base-100 overflow-y-auto transition-all z-[500] shadow-lg hide-scrollbar
+      className={`os-sidebar os-shell-sidebar absolute inset-y-0 lg:relative overflow-y-auto transition-all z-[500] shadow-lg hide-scrollbar
      ${isOpen ? "w-full md:w-64" : "w-0"}`}
     >
       <nav
-        className="op-menu op-menu-sm"
+        className="os-sidebar-nav op-menu op-menu-sm"
         aria-label="LDF Sign Sidebar Navigation"
+        role="menubar"
       >
-        <ul
-          className="text-sm"
-          role="menubar"
-          aria-label="LDF Sign Sidebar Navigation"
-        >
+        <ul className="text-sm">
           {menuList.map((item) =>
             !item.children ? (
               <Menu

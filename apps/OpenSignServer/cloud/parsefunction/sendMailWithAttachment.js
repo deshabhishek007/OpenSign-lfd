@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import https from 'https';
 import formData from 'form-data';
 import Mailgun from 'mailgun.js';
-import { appName, smtpenable, smtpsecure, updateMailCount } from '../../Utils.js';
+import { smtpenable, smtpsecure, normalizeMailSubject, updateMailCount } from '../../Utils.js';
+import { renderComplaintFooter, resolveBrandContext } from '../../utils/brandContext.js';
 import { createTransport } from 'nodemailer';
 import axios from 'axios';
 
@@ -16,7 +17,7 @@ function safeUnlink(filePath, label = 'file') {
   }
 }
 async function sendMailProvider(params) {
-  const app = appName;
+  const brand = resolveBrandContext({});
   const extUserId = params?.extUserId || '';
   // Upstream OpenSign appended a "file a complaint with OpenSign™" footer
   // pointing at complaints@opensignlabs.com to every email — removed.
@@ -139,7 +140,7 @@ async function sendMailProvider(params) {
           const messageParams = {
             from: from + ' <' + mailsender + '>',
             to: params.recipient,
-            subject: params.subject,
+            subject: normalizeMailSubject(params.subject),
             text: params.text || 'mail',
             html: params?.html ? params.html + reportMsg : '',
             attachments: smtpenable ? attachment : undefined,
@@ -192,7 +193,7 @@ async function sendMailProvider(params) {
       const messageParams = {
         from: from + ' <' + mailsender + '>',
         to: params.recipient,
-        subject: params.subject,
+        subject: normalizeMailSubject(params.subject),
         text: params.text || 'mail',
         html: params?.html ? params.html + reportMsg : '',
         bcc: params.bcc ? params.bcc : undefined,

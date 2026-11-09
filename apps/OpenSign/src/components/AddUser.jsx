@@ -128,7 +128,14 @@ const AddUser = (props) => {
             if (err?.message?.startsWith("seatlimitreached")) {
               props.showAlert("danger", t("seat-limit-reached-mssg"));
             } else {
-              props.showAlert("danger", t("something-went-wrong-mssg"));
+              props.showAlert(
+                "danger",
+                t(
+                  err.code === Parse.Error.EMAIL_TAKEN
+                    ? "user-already-exist"
+                    : "something-went-wrong-mssg"
+                )
+              );
             }
           }
         } else {

@@ -119,17 +119,17 @@ module.exports = {
           "--tab-radius": "0.7rem",
 
           // Custom CSS variables for icon and button states
-          "--icon-color": "#CCCCCC",
-          "--icon-color-muted": "#999999",
-          "--icon-color-disabled": "#858585",
-          "--btn-disabled-bg": "#3C3C3C",
-          "--btn-disabled-color": "#CCCCCC",
-          "--btn-disabled-border": "#565656",
+          "--icon-color": "#f1f5fa",
+          "--icon-color-muted": "#b3c1d2",
+          "--icon-color-disabled": "#788da7",
+          "--btn-disabled-bg": "#294764",
+          "--btn-disabled-color": "#b3c1d2",
+          "--btn-disabled-border": "#456483",
 
           // Optional polish
           "--navbar-padding": "0.8rem",
-          "--border-color": "#2C2C2C", // Card/table separation
-          "--tooltip-color": "#1F2937"
+          "--border-color": "#456483",
+          "--tooltip-color": "#06162f"
         }
       },
       {

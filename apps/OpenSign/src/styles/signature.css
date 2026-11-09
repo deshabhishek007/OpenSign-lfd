@@ -52,7 +52,7 @@
   left: 0px;
   top: 0px;
   font-size: 12px;
-  border: 1px solid #007bff;
+  border: 1px solid var(--os-blue);
   border-radius: 50px;
 }
 .prefillCanvas {
@@ -65,8 +65,8 @@
 }
 
 .tabWidth {
-  border: 1px solid #f3f4f6;
-  background-color: #f3f4f6;
+  border: 1px solid var(--os-paper-deep);
+  background-color: var(--os-paper-soft);
   width: 440px;
 }
 
@@ -81,15 +81,15 @@
 }
 
 .intialSignature {
-  border: 2px solid #888;
-  background-color: rgb(255, 255, 255);
+  border: 2px solid var(--os-ink-muted);
+  background-color: var(--os-paper);
   width: 150px;
   height: 150px;
 }
 
 [data-theme="opensigndark"] .tabWidth {
-  border: 1px solid #1f2937 !important;
-  background-color: #1f2937 !important;
+  border: 1px solid var(--os-paper-deep) !important;
+  background-color: var(--os-paper-soft) !important;
 }
 
 .intialSignatureCanvas {
@@ -105,48 +105,16 @@
   width: 50%;
   height: 50%;
   border-radius: 9999px;
-  background-color: #111111;
+  background-color: var(--os-ink);
   /* blue-500 */
 }
 
-/* Dark mode support for initials box in /managesign */
-[data-theme="opensigndark"] .intialSignature {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-}
-
-[data-theme="opensigndark"] .intialSignatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-}
-
-/* Also support signature canvas for consistency */
-[data-theme="opensigndark"] .signatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-}
-
-/* Dark mode support for initials box in /managesign */
-[data-theme="opensigndark"] .intialSignature {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-}
-
-[data-theme="opensigndark"] .intialSignatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-}
-
-/* Also support signature canvas for consistency */
-[data-theme="opensigndark"] .signatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
-}
-
-/* Also support signature canvas for consistency */
+[data-theme="opensigndark"] .intialSignature,
+[data-theme="opensigndark"] .intialSignatureCanvas,
+[data-theme="opensigndark"] .signatureCanvas,
 [data-theme="opensigndark"] .mysignatureCanvas {
-  background-color: #1f2937 !important;
-  border-color: #4b5563 !important;
+  background-color: var(--os-paper) !important;
+  border-color: var(--os-blue) !important;
 }
 
 .icon {
@@ -154,8 +122,9 @@
   font-size: 14px;
   cursor: pointer;
   z-index: 2;
-  filter: drop-shadow(1px 1px white) drop-shadow(1px -1px white)
-    drop-shadow(1px 0px  white) drop-shadow(-1px 1px white)
+  filter: drop-shadow(1px 1px var(--os-paper))
+    drop-shadow(1px -1px var(--os-paper)) drop-shadow(1px 0px var(--os-paper))
+    drop-shadow(-1px 1px var(--os-paper));
 }
 
 .ScrollbarsCustom-TrackY {
@@ -171,6 +140,11 @@
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
+  /*
+   * iOS can leave positioned widgets invisible inside the PDF scroll container.
+   * A 3D translate restores painting while preserving Rnd's drag transform.
+   */
+  translate: 0px 0px 1px;
 }
 
 .sendMail {
@@ -178,7 +152,7 @@
     0 1px 3px rgba(0, 0, 0, 0.1),
     0 1px 2px rgba(0, 0, 0, 0.18);
   padding: 3px 30px;
-  color: white;
+  color: var(--os-paper);
   font-weight: 500 !important;
   font-size: 14px !important;
   border: none;
@@ -209,7 +183,7 @@
 .signerComponent {
   /* box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px; */
   /* width: 180px; */
-  background-color: white;
+  background-color: var(--os-paper);
 }
 
 .uploadImgLogo {
@@ -219,8 +193,8 @@
 .DropdownMenuContent,
 .DropdownMenuSubContent {
   min-width: 130px;
-  background-color: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  background-color: var(--os-paper);
+  border: 1px solid var(--os-line-dark);
   border-radius: 0.25rem;
   padding: 5px;
   animation-duration: 400ms;
@@ -252,8 +226,8 @@
 .DropdownMenuItem {
   font-size: 13px;
   line-height: 1;
-  color: black;
-  background-color: #fff;
+  color: var(--os-ink);
+  background-color: var(--os-paper);
   display: flex;
   align-items: center;
   height: 25px;
@@ -276,7 +250,8 @@
   height: 35px;
   gap: 5px;
   border: none;
-  background-color: #887abf;
+  background-color: var(--os-blue);
+  color: var(--os-paper);
   width: 100px;
   white-space: nowrap;
   overflow: hidden !important;
@@ -293,7 +268,8 @@
   height: 35px;
   gap: 5px;
   border: none;
-  background-color: #887abf;
+  background-color: var(--os-blue);
+  color: var(--os-paper);
   width: 200px;
   white-space: nowrap;
   overflow: hidden !important;
@@ -327,16 +303,17 @@ option {
 }
 
 .SelectTrigger[data-placeholder] {
-  color: black;
+  color: var(--os-paper);
 }
 
 .SelectIcon {
-  color: Var(--violet-11);
+  color: var(--os-paper);
 }
 
 .SelectContent {
   overflow: hidden;
-  background-color: white;
+  background-color: var(--os-paper);
+  border: 1px solid var(--os-line-dark);
   border-radius: 6px;
   box-shadow:
     0px 10px 38px -10px rgba(22, 23, 24, 0.35),
@@ -350,7 +327,7 @@ option {
 .SelectItem {
   font-size: 13px;
   line-height: 1;
-  color: var(--violet-11);
+  color: var(--os-ink);
   border-radius: 3px;
   display: flex;
   align-items: center;
@@ -362,26 +339,26 @@ option {
 }
 
 .SelectItem[data-disabled] {
-  color: var(--mauve-8);
+  color: var(--os-ink-faint);
   pointer-events: none;
 }
 
 .SelectItem[data-highlighted] {
   outline: none;
-  background-color: var(--violet-9);
-  color: var(--violet-1);
+  background-color: var(--os-blue);
+  color: var(--os-paper);
 }
 
 .SelectLabel {
   padding: 0 25px;
   font-size: 12px;
   line-height: 25px;
-  color: var(--mauve-11);
+  color: var(--os-ink-muted);
 }
 
 .SelectSeparator {
   height: 1px;
-  background-color: var(--violet-6);
+  background-color: var(--os-line-dark);
   margin: 5px;
 }
 
@@ -399,8 +376,8 @@ option {
   align-items: center;
   justify-content: center;
   height: 25px;
-  background-color: white;
-  color: var(--violet-11);
+  background-color: var(--os-paper);
+  color: var(--os-ink-muted);
   cursor: default;
 }
 
@@ -448,15 +425,15 @@ option {
   #navbar a {
     float: left;
     display: block;
-    color: #f2f2f2;
+    color: var(--os-paper);
     text-align: center;
     padding: 14px;
     text-decoration: none;
   }
 
   #navbar a.active {
-    background-color: #4caf50;
-    color: white;
+    background-color: var(--os-blue);
+    color: var(--os-paper);
   }
 
   /* Page content */

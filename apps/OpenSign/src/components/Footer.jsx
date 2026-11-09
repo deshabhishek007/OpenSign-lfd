@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { getRuntimeConfig } from "../constant/runtimeConfig";
 const Footer = () => {
   const appName = "Legal Data Forensic Sign";
   const { t } = useTranslation();
   const [showButton, setShowButton] = useState(false);
 
   const handleScroll = () => {
-    if (window.pageYOffset >= 50) {
+    const scrollContainer = document.getElementById("renderList");
+    const scrollTop = scrollContainer
+      ? scrollContainer.scrollTop
+      : window.scrollY;
+    if (scrollTop >= 50) {
       setShowButton(true);
     } else {
       setShowButton(false);
@@ -14,15 +19,27 @@ const Footer = () => {
   };
 
   const scrollToTop = () => {
-    window.scrollTo(0, 0);
+    const scrollContainer = document.getElementById("renderList");
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+    if (scrollContainer) {
+      scrollContainer.scrollTo({ top: 0, behavior });
+    } else {
+      window.scrollTo({ top: 0, behavior });
+    }
     setShowButton(false);
   };
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
+    const scrollContainer = document.getElementById("renderList");
+    const scrollTarget = scrollContainer || window;
+    scrollTarget.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      scrollTarget.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -37,9 +54,11 @@ const Footer = () => {
         </aside>
       </footer>
       <button
+        type="button"
+        aria-label={t("scroll-to-top")}
         className={`${
           showButton ? "block" : "hidden"
-        } fixed bottom-4 right-4 px-3 p-2 text-xl op-bg-secondary text-white rounded focus:outline-none`}
+        } fixed bottom-4 right-4 min-h-[44px] min-w-[44px] px-3 p-2 text-xl op-bg-secondary text-white rounded`}
         onClick={scrollToTop}
       >
         <i className="fa-solid fa-angle-up"></i>
