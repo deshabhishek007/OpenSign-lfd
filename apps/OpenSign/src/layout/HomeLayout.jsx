@@ -49,7 +49,6 @@ const HomeLayout = () => {
   const [tourConfigs, setTourConfigs] = useState([]);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const tenantId = localStorage.getItem("TenantId");
-  const location = useLocation();
 
   // Content pages get a centered max-width so they don't stretch edge-to-edge
   // on wide monitors (reads as a designed product, not a full-bleed admin
