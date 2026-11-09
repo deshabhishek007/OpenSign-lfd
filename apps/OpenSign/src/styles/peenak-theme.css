@@ -257,3 +257,37 @@ html[data-theme='opensigndark'] ::-webkit-scrollbar-thumb {
     transform: rotate(360deg);
   }
 }
+
+/* ---- OpenSign v3 design tokens -> LDF palette ----
+ * v3 added a second colour layer (--os-*, OpenSign navy/blue/gold in
+ * index.css) that many app-shell rules use directly instead of the DaisyUI
+ * theme, so buttons and active nav items came out #2f6fde. Remapped here,
+ * not in index.css, so upstream merges stay clean. */
+:root,
+[data-theme="opensigncss"] {
+  --os-stage: #1e293b;
+  --os-stage-deep: #0f172a;
+  --os-stage-soft: #334155;
+  --os-paper: #fafbfc;
+  --os-paper-soft: #f1f5f9;
+  --os-paper-deep: #e2e8f0;
+  --os-ink: #1e293b;
+  --os-ink-muted: #64748b;
+  --os-ink-faint: #94a3b8;
+  --os-blue: #7a1a1a;
+  --os-blue-deep: #5e1414;
+  --os-red: #b8860b;
+  --os-red-deep: #8b6508;
+  --os-red-soft: #d4af37;
+  --os-font-display: "Inter", "Helvetica Neue", sans-serif;
+  --os-font-body: "Inter", "Helvetica Neue", sans-serif;
+}
+[data-theme="opensigndark"] {
+  --os-blue: #c23b3b;
+  --os-blue-deep: #9e2f2f;
+  --os-red: #d4af37;
+  --os-red-deep: #b8860b;
+  --os-red-soft: #e6c65c;
+  --os-font-display: "Inter", "Helvetica Neue", sans-serif;
+  --os-font-body: "Inter", "Helvetica Neue", sans-serif;
+}
